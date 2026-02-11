@@ -1,0 +1,197 @@
+/* =========================
+   RESET / BASE
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =========================
+   VARIÁVEIS DE COR
+========================= */
+:root {
+    --link: #38bdf8;
+    --branco: #e5e7eb;
+    --azul-escuro: #0f172a;
+}
+
+/* =========================
+   BODY
+========================= */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+
+    background-color: white;
+    color: black;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background: var(--azul-escuro);
+    color: white;
+    flex-wrap: wrap;
+
+}
+
+.logo {
+    font-size: 35px;
+    font-weight: bold;
+    color: var(--link);
+}
+
+/* =========================
+   NAV
+========================= */
+nav {
+    display: flex;
+    gap: 24px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+nav a:hover {
+    color: var(--link);
+}
+
+/* =========================
+   MAIN
+========================= */
+main {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px;
+
+    gap: 20px;
+    text-align: center;
+
+    animation: fadeIn 1.3s ease;
+}
+
+main p {
+    font-size: 20px;
+    max-width: 90%;
+    color: black;
+}
+
+/* =========================
+   BOTÕES
+========================= */
+button,
+.btn {
+    padding: 14px 28px;
+    font-size: 16px;
+    min-width: 160px;
+
+    border: none;
+    border-radius: 10px;
+
+    background-color: var(--link);
+    color: var(--azul-escuro);
+
+    cursor: pointer;
+    text-decoration: none;
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover,
+.btn:hover {
+    opacity: 0.9;
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(56, 189, 248, 0.4);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* =========================
+   PÁGINAS INTERNAS
+========================= */
+.page-header {
+    padding: 32px;
+    text-align: center;
+}
+
+.content {
+    padding: 24px;
+    text-align: center;
+}
+
+/* =========================
+   ANIMAÇÃO
+========================= */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+/*  Tablets e celulares médios */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    main p {
+        font-size: 18px;
+    }
+}
+
+/*  Celulares pequenos */
+@media (max-width: 600px) {
+    .logo {
+        font-size: 28px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    main p {
+        font-size: 16px;
+    }
+
+    button,
+    .btn {
+        width: 100%;
+        max-width: 280px;
+    }
+}
